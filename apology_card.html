@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Apology 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101827;font-family:Georgia,serif;color:#39264f;padding:18px;overflow-x:hidden}
+.wrap{width:min(760px,100%);text-align:center}.heading{font:800 clamp(24px,5vw,42px) Arial,sans-serif;color:#fff;margin:8px 0 22px}.heading span{color:#ff426e}
+.card{position:relative;min-height:470px;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px 20px;background:linear-gradient(135deg,#f5eaff,#fce8f1);box-shadow:0 18px 55px #0006;transition:background .5s}
+.card:before,.card:after{content:"";position:absolute;width:180px;height:180px;border:2px dashed #c6a6d9;border-radius:50%;opacity:.45}.card:before{top:-115px;left:-90px}.card:after{bottom:-120px;right:-80px}
+.content{position:relative;z-index:1;max-width:520px;animation:fade .55s ease}.emoji{font-size:76px;display:inline-block;background:#ffffffa8;border-radius:28px;padding:8px 22px;filter:drop-shadow(0 7px 8px #6b3a4a22);animation:bob 2.5s infinite}
+h2{font-size:clamp(25px,5vw,34px);font-style:italic;margin:20px 0 8px}p{font:15px/1.65 Arial,sans-serif;color:#67546e;margin:8px auto 22px;max-width:450px}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:30px;padding:13px 23px;font-weight:bold;cursor:pointer;background:#8b4ab0;color:white;box-shadow:0 5px 12px #67358b33;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.soft{background:#fff;color:#72517f}.tiny{font:12px Arial;color:#8d7897;margin-top:18px}
+#stage2 .card{background:linear-gradient(135deg,#e6f2ff,#d9eaff)}#stage3 .card{background:linear-gradient(135deg,#eee0ff,#e6d3f8)}#stage4 .card{background:linear-gradient(135deg,#fff0db,#ffe6d2)}
+#stage2 .btn{background:#477eaf}#stage3 .btn{background:#8149b4}#stage4 .btn{background:#e94f78}
+.hidden{display:none}.float{position:absolute;pointer-events:none;animation:fall 7s linear infinite;opacity:.8}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes fall{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(520px) rotate(300deg);opacity:0}}
+@media(max-width:480px){.card{min-height:500px;padding:26px 17px}.emoji{font-size:65px}.btn{padding:12px 17px}}
+</style></head>
+<body><main class="wrap">
+<div class="heading">Interactive <span>Apology Card</span></div>
+<section id="stage1"><div class="card"><div class="content"><div class="emoji">🥺</div><h2>Are you still mad at me?</h2><p>I'm really, really sorry. Please forgive me? 🥺</p><div class="buttons"><button class="btn" onclick="show(2)">Yes, I forgive you 💗</button><button class="btn soft" onclick="show(2)">I'm still upset…</button></div><div class="tiny">A little card made with lots of care ✨</div></div></div></section>
+<section id="stage2" class="hidden"><div class="card"><div class="content"><div class="emoji">🥹</div><h2>Please Don't Stay Mad...</h2><p>Seeing you upset makes my heart sad. I never want you to feel hurt because of me. I care about you so much, Palak. 💗</p><div class="buttons"><button class="btn" onclick="show(3)">Okay, I'll hear you out 💞</button><button class="btn soft" onclick="show(3)">I'm listening</button></div></div></div></section>
+<section id="stage3" class="hidden"><div class="card"><div class="content"><div class="emoji">🐻‍❄️💗</div><h2>I'm 10000% Sorry, Please!</h2><p>I know a sorry can't undo everything, but I truly mean it. You matter so much to me, and I'll try my best to understand you better and not repeat what hurt you.</p><div class="buttons"><button class="btn" onclick="show(4)">Okay, I forgive you! 💜</button><button class="btn soft" onclick="show(4)">One more hug? 🥺</button></div></div></div></section>
+<section id="stage4" class="hidden"><div class="card"><div class="content"><div class="emoji">🐻‍❣️</div><h2>Thank You For Forgiving Me</h2><p>You mean the world to me, Palak. My heart is full because we're okay. I promise to keep choosing kindness, honesty, and understanding. I love you, Palkuu bby. 💗</p><div class="buttons"><button class="btn" onclick="hearts()">Love You So Much! 💖</button></div><div class="tiny">Made with love, just for you.</div></div></div></section>
+</main>
+<script>
+function show(n){for(let i=1;i<=4;i++)document.getElementById('stage'+i).classList.toggle('hidden',i!==n);window.scrollTo({top:0,behavior:'smooth'});if(n===4)hearts()}
+function hearts(){for(let i=0;i<24;i++){let e=document.createElement('div');e.className='float';e.textContent=['💗','💕','💖','✨'][Math.floor(Math.random()*4)];e.style.left=Math.random()*100+'vw';e.style.top='-35px';e.style.animationDelay=Math.random()*2+'s';e.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),8000)}}
+</script></body></html>
