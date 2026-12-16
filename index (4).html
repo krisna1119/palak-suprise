@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ec">
+<title>A Little Care Package for Palak ♡</title>
+<style>
+:root{--pink:#f7a9bd;--deep:#c94f78;--ink:#6e354a;--cream:#fffaf5;--paper:#fff5f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Trebuchet MS",Arial,sans-serif;background:repeating-linear-gradient(90deg,#fff0f3 0 22px,#ffe7ed 22px 44px);overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:760px;margin:auto;padding:24px 16px 70px}
+.hero{text-align:center;padding:42px 20px 28px;position:relative}
+.kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#b66b82}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.4rem,8vw,4.3rem);line-height:1.02;margin:14px 0;color:#b7446c}
+.hero p{max-width:480px;margin:14px auto;color:#865367;line-height:1.7}
+.heart{font-size:2rem;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.card{background:rgba(255,250,247,.94);border:1px solid #f4cbd5;border-radius:25px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #9d52621a}
+h2{font-family:Georgia,serif;font-size:1.8rem;font-weight:normal;color:#b7446c;margin:0 0 10px}
+.sub{color:#946477;line-height:1.6;margin-top:0}
+.btn{background:#c94f78;color:white;border-radius:999px;padding:12px 19px;box-shadow:0 5px 0 #a93c62;transition:.15s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a93c62}
+.btn.soft{background:#ffe2e9;color:#a63f64;box-shadow:none}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.mood{background:#fff0f3;border:1px solid #f2c8d3;border-radius:16px;padding:14px 6px;color:#88536a}
+.mood span{display:block;font-size:1.7rem;margin-bottom:5px}
+.mood.selected{background:#ffd5e0;border:2px solid #d96d91}
+#feelingReply{min-height:24px;color:#b7446c;font-weight:bold}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.gallery img{width:100%;height:260px;object-fit:cover;border-radius:17px;border:5px solid white;box-shadow:0 5px 16px #6e354a1c}
+.gallery img:first-child{grid-row:span 2;height:532px}
+.note{background:#fff0f3;border-radius:18px;padding:18px;line-height:1.8;border:1px dashed #e8a9bb}
+.scratch{height:150px;border-radius:18px;background:linear-gradient(135deg,#f4a8bd,#fbd3de);display:grid;place-items:center;text-align:center;color:#873b59;padding:18px;margin:16px 0;position:relative;overflow:hidden}
+.scratch .hidden{display:none;font-family:Georgia,serif;font-size:1.35rem}
+.scratch.revealed .cover{display:none}.scratch.revealed .hidden{display:block}
+.hold{width:100%;padding:18px;background:#ffe3eb;color:#a63f64;border-radius:18px;font-size:1.05rem;user-select:none;touch-action:manipulation}
+.hold:active{background:#f9c1d1}
+.chatbox{background:#fff0f3;border-radius:18px;padding:16px;min-height:110px;line-height:1.6;margin:14px 0}
+.chatopts{display:flex;flex-wrap:wrap;gap:8px}
+.chatopts button{background:white;color:#a63f64;border:1px solid #f0c2d0;border-radius:999px;padding:10px 13px}
+footer{text-align:center;padding:26px 10px;color:#9b6478;font-size:.9rem}
+.float{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:rise 7s linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:520px){.wrap{padding:12px 12px 48px}.card{padding:19px}.gallery img{height:205px}.gallery img:first-child{height:422px}.moods{gap:6px}.mood{font-size:.86rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="heart">♡</div>
+  <div class="kicker">a tiny corner of comfort</div>
+  <h1>For my<br>beautiful Palak</h1>
+  <p>A little reminder that you are loved, you matter, and you never have to pretend you're okay with me.</p>
+  <button class="btn" onclick="document.querySelector('#checkin').scrollIntoView({behavior:'smooth'})">Open your little care package ↓</button>
+</header>
+
+<section class="card" id="checkin">
+  <h2>How is my girl feeling?</h2>
+  <p class="sub">No pressure to be cheerful. Just choose what feels closest today.</p>
+  <div class="moods">
+    <button class="mood" onclick="chooseMood(this,'A soft day it is. Take it slowly, sweetheart. 🤍')"><span>🥺</span>Need a hug</button>
+    <button class="mood" onclick="chooseMood(this,'Sending you the biggest virtual cuddle. 💗')"><span>😊</span>Doing okay</button>
+    <button class="mood" onclick="chooseMood(this,'You deserve a little celebration today! 🌷')"><span>✨</span>Feeling good</button>
+    <button class="mood" onclick="chooseMood(this,'Rest is productive too. Be gentle with yourself. 🧸')"><span>😴</span>Tired</button>
+    <button class="mood" onclick="chooseMood(this,'One thing at a time, love. You do not have to solve everything now. 🌸')"><span>😣</span>Crampy</button>
+    <button class="mood" onclick="chooseMood(this,'Whatever you feel is valid. I am right here. ❤️')"><span>💌</span>Just need love</button>
+  </div>
+  <div id="feelingReply" aria-live="polite">Your feelings are always welcome here. ♡</div>
+</section>
+
+<section class="card">
+  <h2>Your comfort menu 🍓</h2>
+  <p class="sub">A few gentle reminders for days when your body asks for extra care.</p>
+  <div class="note">
+    🌷 Get comfy and rest when you need to.<br>
+    ☕ Sip some water or a warm drink you enjoy.<br>
+    🧸 A warm compress may feel soothing for cramps.<br>
+    🍫 Have a little treat if you want one.<br>
+    💗 You never need to apologise for taking it easy.
+  </div>
+  <p class="sub" style="font-size:.82rem;margin-bottom:0">If pain is severe, unusual, or worrying, please tell someone you trust and seek medical advice.</p>
+</section>
+
+<section class="card">
+  <h2>Little memories of you 📸</h2>
+  <p class="sub">Five pictures, a million reasons to smile.</p>
+  <div class="gallery">
+    <img src="photos/palak_1.jpg" alt="Palak memory 1">
+    <img src="photos/palak_2.jpg" alt="Palak memory 2">
+    <img src="photos/palak_3.jpg" alt="Palak memory 3">
+    <img src="photos/palak_4.jpg" alt="Palak memory 4">
+    <img src="photos/palak_5.jpg" alt="Palak memory 5">
+    <img src="photos/palak_6.jpg" alt="Cute cartoon mood">
+    <img src="photos/palak_7.jpg" alt="Cute little character">
+    <img src="photos/palak_8.jpg" alt="A little bouquet of flowers">
+  </div>
+</section>
+
+<section class="card">
+  <h2>A tiny surprise for you 🎀</h2>
+  <p class="sub">Tap the card to reveal your little message.</p>
+  <button class="scratch" id="scratch" onclick="this.classList.add('revealed')" style="width:100%">
+    <span class="cover">✨ TAP TO REVEAL ✨<br><small>your surprise is waiting</small></span>
+    <span class="hidden">Your smile is my favourite thing. I hope today is gentle with you. ♡</span>
+  </button>
+</section>
+
+<section class="card">
+  <h2>Hold me for a moment 🧸</h2>
+  <p class="sub">Press and hold the button for a little virtual hug.</p>
+  <button class="hold" id="hug">♡ Press & hold for a hug ♡</button>
+  <div id="hugReply" style="text-align:center;margin-top:14px;min-height:24px;color:#b7446c"></div>
+</section>
+
+<section class="card">
+  <h2>Can I make you smile? 💬</h2>
+  <p class="sub">A tiny chatbot, with a very important mission.</p>
+  <div class="chatbox" id="chat">Hiii Palak! It's your tiny happiness assistant. What do you need right now? 🐻</div>
+  <div class="chatopts">
+    <button onclick="chat('hug')">A hug please</button>
+    <button onclick="chat('chocolate')">Chocolate 🍫</button>
+    <button onclick="chat('compliment')">Compliment me</button>
+    <button onclick="chat('love')">Tell me something</button>
+  </div>
+</section>
+
+<section class="card" style="text-align:center">
+  <div class="heart">💗</div>
+  <h2>One last thing, Palak...</h2>
+  <p class="sub" style="line-height:1.9">You don't have to be strong every second. You can rest, complain, laugh, cry, or do absolutely nothing. I hope this little page reminds you that someone is cheering for you, always.</p>
+  <div class="note" style="font-family:Georgia,serif;font-size:1.2rem">Flowers for the beautiful girl you are. 🌷<br><small>With love, Krishna ♡</small></div>
+  <button class="btn" style="margin-top:18px" onclick="sprinkle()">Send you a sky full of hearts 💕</button>
+</section>
+<footer>Made with a little love, just for you. ♡</footer>
+</div>
+<script>
+function chooseMood(btn,msg){
+ document.querySelectorAll('.mood').forEach(x=>x.classList.remove('selected'));
+ btn.classList.add('selected');document.getElementById('feelingReply').textContent=msg;
+}
+const hug=document.getElementById('hug');let holdTimer;
+function startHug(){holdTimer=setTimeout(()=>{document.getElementById('hugReply').textContent='A big, warm, never-ending hug for you, Palak. 🤗💗';sprinkle()},650)}
+function endHug(){clearTimeout(holdTimer)}
+hug.addEventListener('pointerdown',startHug);hug.addEventListener('pointerup',endHug);hug.addEventListener('pointerleave',endHug);hug.addEventListener('pointercancel',endHug);
+function chat(type){
+ const replies={hug:'Wrapping you in the biggest, softest virtual hug. 🤗 You are safe to take a breath.',chocolate:'🍫 One imaginary chocolate delivery, extra love included! Your real favourite treat is still on the wishlist.',compliment:'You are lovely in ways you probably do not even notice. Your smile, your heart, your whole presence. 🌷',love:'Krishna wants you to remember: you are precious, and you never have to earn care by having a perfect day. 💗'};
+ document.getElementById('chat').textContent=replies[type];
+}
+function sprinkle(){
+ for(let i=0;i<22;i++){let el=document.createElement('div');el.className='float';el.textContent=['💗','💕','🌸','♡','✨'][Math.floor(Math.random()*5)];el.style.left=Math.random()*100+'vw';el.style.fontSize=(18+Math.random()*20)+'px';el.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),8500)}
+}
+setInterval(()=>{if(Math.random()>.55){let el=document.createElement('div');el.className='float';el.textContent='♡';el.style.left=Math.random()*100+'vw';el.style.fontSize='20px';document.body.appendChild(el);setTimeout(()=>el.remove(),7500)}},1800);
+</script>
+</body>
+</html>
